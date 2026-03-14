@@ -1,0 +1,46 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body Styling */
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Sections */
+section {
+    padding: 40px 0;
+    border-bottom: 1px solid #ccc;
+}
+
+/* Headings */
+h1, h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+/* Image */
+img {
+    max-width: 150px;
+    border-radius: 50%;
+}
+
+/* List */
+ul {
+    list-style-type: square;
+}
+
+/* Responsive Layout (basic) */
+@media screen and (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    img {
+        max-width: 100px;
+    }
+}

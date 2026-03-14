@@ -1,0 +1,406 @@
+/* =========================
+GLOBAL APP
+========================= */
+.App {
+text-align: center;
+}
+
+:root {
+--brand-primary: #0d6efd;
+--brand-secondary: #6610f2;
+--brand-accent: #20c997;
+--bg-page: #f8f9fa;
+--card: rgba(255,255,255,0.95);
+--shadow-soft: 0 18px 30px rgba(0,0,0,0.12);
+}
+
+/* =========================
+NAVBAR
+========================= */
+
+.app-navbar {
+background: linear-gradient(130deg, rgba(13,110,253,0.92), rgba(32,209,255,0.85));
+backdrop-filter: blur(14px);
+border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.app-navbar .navbar-brand,
+.app-navbar .nav-link {
+color: rgba(255,255,255,0.92);
+font-weight: 500;
+letter-spacing: .02em;
+padding: .5rem .8rem;
+}
+
+.app-navbar .nav-link:hover {
+color: #fff;
+}
+
+.app-navbar .nav-link.active {
+color: #fff;
+}
+
+/* =========================
+HOME HERO
+========================= */
+
+.home-hero {
+background: linear-gradient(120deg,#0d6efd,#6610f2,#20d1ff);
+color: white;
+padding-bottom: 6rem;
+}
+
+.home-hero h1,
+.home-hero .lead {
+text-shadow: 0 10px 25px rgba(0,0,0,.3);
+}
+
+/* =========================
+COURSES PAGE
+========================= */
+
+.courses-page {
+background: linear-gradient(135deg, rgba(13,110,253,0.06), rgba(102,16,242,0.12));
+}
+
+/* =========================
+COURSE CARD
+========================= */
+
+.course-card {
+border: none;
+border-radius: 1.25rem;
+overflow: hidden;
+transition: transform .25s ease, box-shadow .25s ease;
+box-shadow: 0 18px 30px rgba(0,0,0,0.12);
+background: var(--card);
+position: relative;
+}
+
+.course-card:hover {
+transform: translateY(-10px);
+box-shadow: 0 26px 45px rgba(0,0,0,0.2);
+}
+
+/* IMAGE AREA */
+
+.course-card__visual {
+height: 200px;
+background-size: cover;
+background-position: center;
+display: flex;
+align-items: flex-end;
+padding: 1rem;
+color: white;
+position: relative;
+}
+
+/* DARK OVERLAY FOR TEXT VISIBILITY */
+
+.course-card__visual::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(0,0,0,0.75), rgba(0,0,0,0));
+}
+
+/* COURSE TITLE */
+
+.course-card__title {
+position: relative;
+z-index: 2;
+font-size: 1.2rem;
+font-weight: 700;
+color: white;
+}
+
+/* CARD BODY */
+
+.course-card__content {
+padding: 1.4rem;
+}
+
+.course-card__content h5 {
+font-weight: 700;
+color: #222;
+margin-bottom: .5rem;
+}
+
+/* INSTRUCTOR */
+
+.course-card .instructor {
+font-size: .9rem;
+color: #666;
+}
+
+/* TECH IMAGE */
+
+.tech-icon {
+width: 40px;
+height: 40px;
+object-fit: contain;
+margin-right: 8px;
+}
+
+/* =========================
+FEATURE CARDS
+========================= */
+
+.feature-card {
+background: rgba(255,255,255,0.12);
+border: 1px solid rgba(255,255,255,0.18);
+border-radius: .9rem;
+transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.feature-card:hover {
+transform: translateY(-6px);
+box-shadow: 0 18px 35px rgba(0,0,0,0.18);
+}
+
+/* =========================
+ADMIN DASHBOARD
+========================= */
+
+.admin-page {
+background: var(--bg-page);
+min-height: 100vh;
+padding: 40px 0;
+}
+
+.admin-card {
+background: white;
+border-radius: 14px;
+padding: 25px;
+box-shadow: var(--shadow-soft);
+transition: transform .2s ease;
+}
+
+.admin-card:hover {
+transform: translateY(-5px);
+}
+
+.admin-title {
+font-size: 22px;
+font-weight: 700;
+margin-bottom: 15px;
+}
+
+.admin-stat {
+font-size: 32px;
+font-weight: bold;
+color: var(--brand-primary);
+}
+
+/* ADMIN TABLE */
+
+.admin-table {
+width: 100%;
+border-collapse: collapse;
+}
+
+.admin-table th {
+background: var(--brand-primary);
+color: white;
+padding: 12px;
+}
+
+.admin-table td {
+padding: 12px;
+border-bottom: 1px solid #eee;
+}
+
+/* ADMIN BUTTONS */
+
+.admin-btn {
+border-radius: 8px;
+padding: 6px 12px;
+font-size: 14px;
+}
+
+.admin-btn.edit {
+background: #ffc107;
+color: black;
+}
+
+.admin-btn.delete {
+background: #dc3545;
+color: white;
+}
+
+/* =========================
+MOBILE
+========================= */
+
+@media (max-width: 767px) {
+
+.course-card__visual{
+height:160px;
+}
+
+.admin-card{
+margin-bottom:20px;
+}
+
+}
+/* =========================
+FIX: HERO OVERLAY NOT BLOCKING CONTENT
+========================= */
+
+.home-hero::before,
+.home-hero::after {
+pointer-events: none;
+z-index: 0;
+}
+
+.home-hero .container {
+position: relative;
+z-index: 2;
+}
+
+/* =========================
+FIX: EXPLORE COURSES SECTION VISIBILITY
+========================= */
+
+.explore-courses {
+position: relative;
+z-index: 3;
+padding-top: 60px;
+padding-bottom: 60px;
+background: #f8f9fa;
+}
+
+.explore-courses h2 {
+font-weight: 700;
+margin-bottom: 30px;
+color: #222;
+}
+
+/* =========================
+NAVBAR ACTIVE PAGE FIX
+========================= */
+
+.app-navbar .nav-link {
+position: relative;
+transition: color 0.2s ease;
+}
+
+.app-navbar .nav-link.active::after {
+content: "";
+position: absolute;
+left: 0;
+bottom: -6px;
+width: 100%;
+height: 3px;
+border-radius: 5px;
+background: white;
+}
+
+/* keep navbar visible above sections */
+
+.app-navbar {
+position: sticky;
+top: 0;
+z-index: 1000;
+}
+
+/* =========================
+COURSE CARD TITLE VISIBILITY
+========================= */
+
+.course-card__visual::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(to top, rgba(0,0,0,0.65), rgba(0,0,0,0));
+z-index: 1;
+}
+
+.course-card__title {
+position: relative;
+z-index: 2;
+font-size: 1.25rem;
+font-weight: 700;
+color: white;
+}
+
+/* =========================
+IMAGE FALLBACK FOR COURSES
+========================= */
+
+.course-card__visual {
+background-color: #ddd;
+background-size: cover;
+background-position: center;
+}
+
+/* =========================
+SMALL SCREEN FIXES
+========================= */
+
+@media (max-width: 768px) {
+
+.explore-courses {
+padding-top: 40px;
+padding-bottom: 40px;
+}
+
+.course-card__visual {
+height: 160px;
+}
+
+}
+/* =========================
+EXPLORE COURSES SECTION
+========================= */
+
+.explore-courses {
+background: linear-gradient(135deg, #ffffff, #eef3ff);
+padding: 70px 0;
+position: relative;
+z-index: 3;
+}
+
+/* Section Heading */
+
+.explore-courses h2 {
+font-size: 2.2rem;
+font-weight: 700;
+color: #0d6efd;
+text-align: center;
+margin-bottom: 40px;
+position: relative;
+}
+
+/* underline effect */
+
+.explore-courses h2::after {
+content: "";
+width: 80px;
+height: 4px;
+background: linear-gradient(90deg,#0d6efd,#20c997);
+display: block;
+margin: 10px auto 0;
+border-radius: 10px;
+}
+
+/* course grid spacing */
+
+.explore-courses .row {
+margin-top: 20px;
+}
+
+/* make cards pop more in this section */
+
+.explore-courses .course-card {
+background: white;
+border-radius: 16px;
+box-shadow: 0 18px 35px rgba(0,0,0,0.12);
+}
+
+/* hover effect */
+
+.explore-courses .course-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 26px 45px rgba(0,0,0,0.2);
+}
